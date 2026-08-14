@@ -1,25 +1,37 @@
+from services.trip_service import (
+    get_trip_category,
+    get_travel_season,
+    calculate_daily_budget,
+    get_place_recommendations,
+)
+
+
 def print_trip_summary(destination, country, days, budget, currency, travel_month):
     """
-    Prints a formatted trip summary for KelanaAI.
-
-    Args:
-        destination  (str)   : Name of the travel destination
-        country      (str)   : Country of the destination
-        days         (int)   : Number of travel days
-        budget       (float) : Total travel budget
-        currency     (str)   : Currency code (e.g. USD, IDR)
-        travel_month (str)   : Month of travel
+    Prints a formatted trip summary with AI-powered recommendations.
     """
-    print("\n========================")
-    print("       KelanaAI         ")
-    print("========================")
+    category    = get_trip_category(budget)
+    season      = get_travel_season(travel_month)
+    daily_budget = calculate_daily_budget(budget, days)
+    places      = get_place_recommendations(destination)
+
+    print("\n==================================")
+    print("           KelanaAI               ")
+    print("==================================")
     print(f"Destination  : {destination}")
     print(f"Country      : {country}")
     print(f"Days         : {days}")
     print(f"Budget       : {budget:,.2f} {currency}")
-    print(f"Currency     : {currency}")
+    print(f"Category     : {category}")
+    print(f"Daily Budget : {daily_budget:,.2f} {currency}/Day")
     print(f"Travel Month : {travel_month}")
-    print("========================\n")
+    print(f"Season       : {season}")
+
+    print("\nRecommended Places")
+    for place in places:
+        print(f"  - {place}")
+
+    print("==================================\n")
 
 
 def main():
